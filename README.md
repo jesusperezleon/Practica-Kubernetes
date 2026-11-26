@@ -21,7 +21,7 @@ kubectl apply -f database/).
 kubectl apply -f backend/).
 ```
 
-# Frontend (frontend/ — una vez crees sus manifiestos deployment.yaml y service.yaml):
+# Frontend (frontend/):
 
 ```
 kubectl apply -f frontend/).
