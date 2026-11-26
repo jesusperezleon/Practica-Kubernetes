@@ -1,0 +1,35 @@
+
+services:
+  frontend:
+    build: ./frontend
+    container_name: note-taker-frontend
+    ports:
+      - "${FRONTEND_PORT}:3000"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    container_name: note-taker-backend
+    ports:
+      - "${BACKEND_PORT}:5000"
+    environment:
+      MONGO_URI: ${MONGO_URI}
+    networks:
+      - note-taker
+    depends_on:
+      - mongodb
+
+  mongodb:
+    image: mongo:8
+    container_name: note-taker-mongodb
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - note-taker
+
+networks:
+  note-taker:
+
+volumes:
+  mongo-data:
