@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: note-taker-backend
+  namespace: note-taker
+  labels:
+    app: note-taker-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels: 
+      app: note-taker-backend
+  template:
+    metadata:
+      labels:
+        app: note-taker-backend
+    spec:
+      containers:
+        - name: note-taker-backend
+          image: jesuspl33/note-taker-backend:latest
+          ports:
+            - containerPort: 5000
+          env:
+            - name: MONGO_URI
+              valueFrom:
+                secretKeyRef:
+                  name: note-taker-secret
+                  key: MONGO_URI
